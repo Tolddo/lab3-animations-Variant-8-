@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ЛР3 — 4 анимации</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <main class="page">
+    <!-- 1) КОНВЕРТ -->
+    <section class="block">
+      <h2 class="block__title">Анимация 3: Конверт</h2>
+
+      <div class="env-wrapper">
+        <div class="env">
+          <div class="env__top-flap"></div>
+
+          <div class="env__letter">
+            <div class="env__line env__line-1"></div>
+            <div class="env__line env__line-2"></div>
+            <div class="env__line env__line-3"></div>
+          </div>
+
+          <div class="env__left-side"></div>
+          <div class="env__right-side"></div>
+          <div class="env__bottom-side"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) ТОЧКИ -->
+    <section class="block">
+      <h2 class="block__title">Анимация 6:</h2>
+
+      <div class="dots-stage" id="dotsStage">
+        <span class="dots-dot d1"></span>
+        <span class="dots-dot d2"></span>
+        <span class="dots-dot d3"></span>
+        <span class="dots-dot d4"></span>
+        <span class="dots-dot d5"></span>
+        <span class="dots-dot d6"></span>
+      </div>
+    </section>
+
+    <!-- 3) СТРЕЛКИ -->
+    <section class="block">
+      <h2 class="block__title">Анимация 8:</h2>
+
+      <div class="ar-panel">
+        <div class="ar-pager" data-total="5" data-page="1">
+          <button class="ar-nav ar-nav--left" aria-label="Назад"><span class="ar-icon"></span></button>
+          <div class="ar-count">1 / 5</div>
+          <button class="ar-nav ar-nav--right" aria-label="Вперёд"><span class="ar-icon"></span></button>
+        </div>
+
+        <div class="ar-pager" data-total="5" data-page="2">
+          <button class="ar-nav ar-nav--left" aria-label="Назад"><span class="ar-icon"></span></button>
+          <div class="ar-count">2 / 5</div>
+          <button class="ar-nav ar-nav--right" aria-label="Вперёд"><span class="ar-icon"></span></button>
+        </div>
+
+        <div class="ar-pager" data-total="5" data-page="5">
+          <button class="ar-nav ar-nav--left" aria-label="Назад"><span class="ar-icon"></span></button>
+          <div class="ar-count">5 / 5</div>
+          <button class="ar-nav ar-nav--right" aria-label="Вперёд"><span class="ar-icon"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) СНЕЖНЫЙ ШАР -->
+    <section class="block">
+      <h2 class="block__title">Анимация 17: Снежный шар</h2>
+
+      <div class="sg-container">
+        <div class="sg-globe">
+          <!-- снег -->
+          <div class="sg-snow"></div><div class="sg-snow"></div><div class="sg-snow"></div>
+          <div class="sg-snow"></div><div class="sg-snow"></div><div class="sg-snow"></div>
+          <div class="sg-snow"></div><div class="sg-snow"></div><div class="sg-snow"></div>
+          <div class="sg-snow"></div><div class="sg-snow"></div><div class="sg-snow"></div>
+          <div class="sg-snow"></div><div class="sg-snow"></div><div class="sg-snow"></div>
+          <div class="sg-snow"></div><div class="sg-snow"></div><div class="sg-snow"></div>
+
+          <div class="sg-scene">
+            <div class="sg-tree sg-tree-left"></div>
+            <div class="sg-tree sg-tree-right"></div>
+
+            <div class="sg-house">
+              <div class="sg-chimney"></div>
+              <div class="sg-roof"></div>
+              <div class="sg-walls">
+                <div class="sg-window sg-window-left"></div>
+                <div class="sg-window sg-window-right"></div>
+                <div class="sg-door"></div>
+              </div>
+            </div>
+
+            <div class="sg-fence">
+              <span></span><span></span><span></span>
+            </div>
+
+            <div class="sg-ground"></div>
+          </div>
+        </div>
+
+        <div class="sg-base">
+          <div class="sg-base-top"></div>
+          <div class="sg-base-bottom"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+
+    const stage = document.getElementById('dotsStage');
+
+    const T_STATIC_1 = 300;
+    const T_FORM     = 100;
+    const T_WAVE     = 12000;
+    const T_BACK     = 1200;
+    const T_STATIC_2 = 300;
+
+    const TOTAL = T_STATIC_1 + T_FORM + T_WAVE + T_BACK + T_STATIC_2;
+
+    function runDotsCycle(){
+      stage.classList.remove('wave', 'wave-move');
+
+      setTimeout(() => stage.classList.add('wave'), T_STATIC_1);
+      setTimeout(() => stage.classList.add('wave-move'), T_STATIC_1 + T_FORM);
+      setTimeout(() => {
+        stage.classList.remove('wave-move');
+        stage.classList.remove('wave');
+      }, T_STATIC_1 + T_FORM + T_WAVE);
+    }
+
+    runDotsCycle();
+    setInterval(runDotsCycle, TOTAL);
+
+    function updatePager(pager, animateLeft = false, animateRight = false) {
+      const total = Number(pager.dataset.total);
+      const page  = Number(pager.dataset.page);
+
+      pager.querySelector(".ar-count").textContent = `${page} / ${total}`;
+
+      const leftBtn  = pager.querySelector(".ar-nav--left");
+      const rightBtn = pager.querySelector(".ar-nav--right");
+
+      const leftEnabled  = page > 1;
+      const rightEnabled = page < total;
+
+      leftBtn.classList.toggle("is-strip", !leftEnabled);
+      rightBtn.classList.toggle("is-strip", !rightEnabled);
+
+      if (animateLeft) {
+        leftBtn.classList.remove("anim-to-arrow", "anim-to-strip");
+        void leftBtn.offsetWidth;
+        leftBtn.classList.add(leftEnabled ? "anim-to-arrow" : "anim-to-strip");
+      }
+      if (animateRight) {
+        rightBtn.classList.remove("anim-to-arrow", "anim-to-strip");
+        void rightBtn.offsetWidth;
+        rightBtn.classList.add(rightEnabled ? "anim-to-arrow" : "anim-to-strip");
+      }
+    }
+
+    document.querySelectorAll(".ar-pager").forEach(pager => {
+      updatePager(pager);
+
+      const total = Number(pager.dataset.total);
+
+      pager.querySelector(".ar-nav--left").addEventListener("click", () => {
+        let page = Number(pager.dataset.page);
+        if (page <= 1) return;
+        page--;
+        pager.dataset.page = String(page);
+        updatePager(pager, true, true);
+      });
+
+      pager.querySelector(".ar-nav--right").addEventListener("click", () => {
+        let page = Number(pager.dataset.page);
+        if (page >= total) return;
+        page++;
+        pager.dataset.page = String(page);
+        updatePager(pager, true, true);
+      });
+    });
+  </script>
+
+</body>
+</html>
